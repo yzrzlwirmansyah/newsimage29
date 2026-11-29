@@ -292,7 +292,9 @@ def draw_spain_panel(x, y, w, h):
     outline_rect(bx, by, 150, 70, INK, 3)
     fill_rect(bx - 5, y + 131, 160, 14, RED)
     outline_rect(bx - 5, y + 131, 160, 14, INK, 2)
-    fill_rect(bx + 45, y + 135, 60, 5, INK)
+    # Ballot slot: a wide black opening across the lid, with the paper
+    # rising out of its middle.
+    fill_rect(bx + 38, y + 135, 74, 5, INK)
     label = "VOTE"
     lw = text_width(label, 2, True)
     draw_text(bx + (150 - lw) // 2, by + 28, label, 2, WHITE, True)
@@ -329,18 +331,24 @@ def build():
                   "first results expected tonight.")
     draw_wrapped(margin, y, standfirst, 3, INK, 540, 24)
     draw_spain_panel(612, y, 376, 219)
+    # Caption under the ballot panel: Spaniards vote today, polls
+    # close at 20:00 (same facts as the standfirst, in one line).
+    panel_caption = "SPANIARDS VOTE TODAY - POLLS CLOSE 20:00"
+    cap_w = text_width(panel_caption, 1)
+    draw_text(612 + (376 - cap_w) // 2, y + 223, panel_caption, 1, INK)
     y += 174
     polls = ("Final polls: PP about 31-32%, PSOE about 29-31%, Vox about "
              "17-19%. PP and Vox together are projected at roughly "
              "190 seats.")
     y = draw_wrapped(margin, y, polls, 2, INK, 540, 15)
-    # Figures box.
-    y += 12
-    outline_rect(margin, y, inner_w, 52, RED, 3)
-    fill_rect(margin + 3, y + 3, inner_w - 6, 46, PAPER_DARK)
+    # Figures box: the box is taller now so the red subtitle sits a
+    # clear gap below the main line instead of touching it.
+    y += 20
+    outline_rect(margin, y, inner_w, 60, RED, 3)
+    fill_rect(margin + 3, y + 3, inner_w - 6, 54, PAPER_DARK)
     draw_centered(y + 7, "350 SEATS - 176 FOR A MAJORITY", 3, INK, True)
-    draw_centered(y + 29, "FIRST RESULTS EXPECTED TONIGHT", 2, RED, True)
-    y += 64
+    draw_centered(y + 35, "FIRST RESULTS EXPECTED TONIGHT", 2, RED, True)
+    y += 72
     hline(margin, y, inner_w, INK, 3)
     y += 12
 
